@@ -1,0 +1,13 @@
+---
+description: Preserve the talk narrative and accessibility when editing presentation files
+globs: ["index.html", "src/**/*.js", "src/**/*.css"]
+alwaysApply: false
+---
+
+# Presentation rules
+
+- Keep the talk understandable without prior AI engineering knowledge.
+- Introduce each technical term with a plain-language analogy.
+- Preserve keyboard navigation, visible focus, reduced motion, and semantic headings.
+- Keep the deliberate L3 story honest: runtime agent hooks remain the visible L4 gap.
+- Run `npm run check` after changing the presentation.

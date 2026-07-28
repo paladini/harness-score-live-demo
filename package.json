@@ -1,0 +1,38 @@
+{
+  "name": "harness-score-live-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An interactive, beginner-friendly talk about AI coding harness maturity.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "scan": "harness-score .",
+    "scan:gate": "harness-score . --min-level 3"
+  },
+  "keywords": [
+    "harness-engineering",
+    "harness-score",
+    "ai-agents",
+    "presentation",
+    "github-pages"
+  ],
+  "author": "Fernando Paladini",
+  "license": "MIT",
+  "devDependencies": {
+    "@biomejs/biome": "2.1.3",
+    "@types/node": "24.3.0",
+    "harness-score": "1.5.1",
+    "simple-git-hooks": "2.13.1",
+    "typescript": "5.9.2",
+    "vite": "7.3.6"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npm run lint && npm test"
+  }
+}

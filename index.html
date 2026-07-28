@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Uma apresentação interativa e acessível sobre harness engineering, harness-score e maturidade de projetos com agentes de IA."
+    />
+    <meta name="theme-color" content="#f3eddf" />
+    <title>Harness Score - do improviso ao sistema</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#slide-0">Pular para a apresentação</a>
+
+    <header class="topbar" aria-label="Controles da apresentação">
+      <a class="brand" href="#slide-0" aria-label="Voltar ao início">
+        <span class="brand-mark" aria-hidden="true">H/S</span>
+        <span>Harness Score</span>
+      </a>
+      <div class="talk-progress" aria-label="Progresso da apresentação">
+        <span id="progress-label">01 / 11</span>
+        <span class="progress-track" aria-hidden="true">
+          <span id="progress-bar"></span>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="overview-button" type="button" aria-label="Ver todos os slides">
+          <span aria-hidden="true">⌘</span>
+          <span class="button-label">Visão geral</span>
+        </button>
+        <a
+          class="icon-button"
+          href="https://github.com/paladini/harness-score-live-demo"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span aria-hidden="true">↗</span>
+          <span class="button-label">GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <nav class="rail-nav" aria-label="Slides">
+      <ol id="slide-nav"></ol>
+    </nav>
+
+    <main id="deck">
+      <section class="slide hero-slide" id="slide-0" data-title="Abertura">
+        <div class="slide-number" aria-hidden="true">00</div>
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Harness engineering, sem mistério</p>
+          <h1>Não é só o modelo.<br />É o <em>sistema</em> ao redor dele.</h1>
+          <p class="hero-lead">
+            Uma conversa visual sobre como transformar um agente de IA talentoso em um colaborador
+            previsível.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#slide-1">Começar a conversa <span>↓</span></a>
+            <span class="key-hint"><kbd>↓</kbd> ou <kbd>Space</kbd> para avançar</span>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <span class="orbit orbit-a"></span>
+          <span class="orbit orbit-b"></span>
+          <span class="orbit-label orbit-model">modelo</span>
+          <span class="orbit-label orbit-rules">regras</span>
+          <span class="orbit-label orbit-tests">testes</span>
+          <span class="orbit-label orbit-ci">CI</span>
+          <span class="orbit-core">AGENTE</span>
+        </div>
+        <p class="speaker-note">A pergunta de abertura: você confiaria num ótimo piloto sem instrumentos?</p>
+      </section>
+
+      <section class="slide analogy-slide" id="slide-1" data-title="A analogia">
+        <div class="slide-number" aria-hidden="true">01</div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">A ideia em 30 segundos</p>
+          <h2>Um piloto excelente ainda precisa de uma cabine.</h2>
+        </div>
+        <div class="cockpit reveal">
+          <div class="pilot-figure" aria-hidden="true">
+            <span class="pilot-head"></span>
+            <span class="pilot-body"></span>
+          </div>
+          <div class="analogy-list">
+            <article>
+              <span class="analogy-index">01</span>
+              <h3>Manual de voo</h3>
+              <p>O agente entende o projeto antes de tocar no código.</p>
+              <code>AGENTS.md</code>
+            </article>
+            <article>
+              <span class="analogy-index">02</span>
+              <h3>Instrumentos</h3>
+              <p>Ele enxerga rápido quando algo saiu do esperado.</p>
+              <code>testes · lint · types</code>
+            </article>
+            <article>
+              <span class="analogy-index">03</span>
+              <h3>Caixa-preta</h3>
+              <p>Cada mudança é verificada de novo, fora da conversa.</p>
+              <code>CI</code>
+            </article>
+            <article>
+              <span class="analogy-index">04</span>
+              <h3>Travas físicas</h3>
+              <p>Ações perigosas podem ser bloqueadas de verdade.</p>
+              <code>hooks</code>
+            </article>
+          </div>
+        </div>
+        <aside class="plain-language">
+          <strong>Harness</strong> é a cabine: contexto, ferramentas e limites que cercam o modelo.
+        </aside>
+      </section>
+
+      <section class="slide loop-slide" id="slide-2" data-title="O loop">
+        <div class="slide-number" aria-hidden="true">02</div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">O mecanismo</p>
+          <h2>Orientar antes. Verificar depois. Proteger sempre.</h2>
+        </div>
+        <div class="control-loop reveal" aria-label="Ciclo de controle do harness">
+          <article class="loop-node feedforward-node">
+            <span class="loop-kicker">Antes</span>
+            <h3>Feedforward</h3>
+            <p>Regras, contexto e exemplos reduzem tentativas no escuro.</p>
+          </article>
+          <span class="loop-arrow arrow-one" aria-hidden="true">→</span>
+          <article class="loop-node action-node">
+            <span class="loop-kicker">Durante</span>
+            <h3>Ação</h3>
+            <p>O agente planeja, edita e executa dentro do projeto.</p>
+          </article>
+          <span class="loop-arrow arrow-two" aria-hidden="true">→</span>
+          <article class="loop-node feedback-node">
+            <span class="loop-kicker">Depois</span>
+            <h3>Feedback</h3>
+            <p>Testes, lint, tipos e CI devolvem fatos, não opiniões.</p>
+          </article>
+          <span class="loop-return" aria-hidden="true">↶</span>
+          <article class="guardrail">
+            <span>Guardrails</span>
+            <p>O limite que continua valendo mesmo quando o modelo erra.</p>
+          </article>
+        </div>
+        <p class="takeaway reveal">
+          O objetivo não é eliminar erros. É <mark>encurtar a distância</mark> entre errar, perceber e
+          corrigir.
+        </p>
+      </section>
+
+      <section class="slide levels-slide" id="slide-3" data-title="Os níveis">
+        <div class="slide-number" aria-hidden="true">03</div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">A escala de maturidade</p>
+          <h2>Cinco níveis. Uma evolução observável.</h2>
+        </div>
+        <div class="level-track reveal">
+          <button class="level-stop" type="button" data-level="0" aria-pressed="false">
+            <span class="level-code">L0</span><strong>Sem harness</strong><small>redescobre tudo</small>
+          </button>
+          <button class="level-stop" type="button" data-level="1" aria-pressed="false">
+            <span class="level-code">L1</span><strong>Documentado</strong><small>ganha contexto</small>
+          </button>
+          <button class="level-stop" type="button" data-level="2" aria-pressed="false">
+            <span class="level-code">L2</span><strong>Guiado</strong><small>repete processos</small>
+          </button>
+          <button class="level-stop active" type="button" data-level="3" aria-pressed="true">
+            <span class="level-code">L3</span><strong>Com sensores</strong><small>verifica o trabalho</small>
+          </button>
+          <button class="level-stop" type="button" data-level="4" aria-pressed="false">
+            <span class="level-code">L4</span><strong>Autocorretivo</strong><small>fecha o loop</small>
+          </button>
+        </div>
+        <div class="level-explainer reveal" id="level-explainer" aria-live="polite">
+          <span class="big-level">L3</span>
+          <div>
+            <h3>Sensing</h3>
+            <p>
+              Testes, linter, checagem de tipos e CI permitem que o agente comprove a própria mudança
+              com ferramentas determinísticas.
+            </p>
+          </div>
+          <div class="level-requirement">
+            <span>Para chegar aqui</span>
+            <strong>Sensors ≥ 60%</strong>
+            <strong>CI ≥ 50%</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide map-slide" id="slide-4" data-title="As categorias">
+        <div class="slide-number" aria-hidden="true">04</div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">O que entra na conta</p>
+          <h2>Seis linhas formam o mapa do harness.</h2>
+        </div>
+        <div class="dimension-map reveal" id="dimension-map">
+          <button class="dimension-line context-line active" type="button" data-dimension="context">
+            <span class="line-dot"></span>
+            <span class="line-name">Context & Guides</span>
+            <span class="line-example">AGENTS.md · regras</span>
+          </button>
+          <button class="dimension-line skills-line" type="button" data-dimension="skills">
+            <span class="line-dot"></span>
+            <span class="line-name">Skills & Commands</span>
+            <span class="line-example">workflows repetíveis</span>
+          </button>
+          <button class="dimension-line hooks-line" type="button" data-dimension="hooks">
+            <span class="line-dot"></span>
+            <span class="line-name">Hooks & Guardrails</span>
+            <span class="line-example">bloqueios · automação</span>
+          </button>
+          <button class="dimension-line sensors-line" type="button" data-dimension="sensors">
+            <span class="line-dot"></span>
+            <span class="line-name">Sensors & Feedback</span>
+            <span class="line-example">testes · lint · types</span>
+          </button>
+          <button class="dimension-line ci-line" type="button" data-dimension="ci">
+            <span class="line-dot"></span>
+            <span class="line-name">CI Feedback</span>
+            <span class="line-example">verificação a cada push</span>
+          </button>
+          <button class="dimension-line hygiene-line" type="button" data-dimension="hygiene">
+            <span class="line-dot"></span>
+            <span class="line-name">Hygiene & Safety</span>
+            <span class="line-example">segredos · lockfile · licença</span>
+          </button>
+        </div>
+        <aside class="dimension-detail reveal" id="dimension-detail" aria-live="polite">
+          <p class="detail-label">Linha 01</p>
+          <h3>Context & Guides</h3>
+          <p>O que o agente precisa saber antes de começar: arquitetura, comandos e limites.</p>
+          <div><span>Exemplo neste repositório</span><code>AGENTS.md</code></div>
+        </aside>
+      </section>
+
+      <section class="slide agents-slide" id="slide-5" data-title="AGENTS.md">
+        <div class="slide-number" aria-hidden="true">05</div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">A peça de maior retorno</p>
+          <h2>Um bom AGENTS.md responde quatro perguntas.</h2>
+        </div>
+        <div class="agents-layout reveal">
+          <ol class="four-questions">
+            <li><span>01</span><div><strong>O que é?</strong><p>Propósito e fronteiras do projeto.</p></div></li>
+            <li><span>02</span><div><strong>Como executar?</strong><p>Build, teste, lint e desenvolvimento.</p></div></li>
+            <li><span>03</span><div><strong>Como está organizado?</strong><p>Arquitetura e caminhos importantes.</p></div></li>
+            <li><span>04</span><div><strong>O que não fazer?</strong><p>Restrições e decisões irreversíveis.</p></div></li>
+          </ol>
+          <div class="code-window" aria-label="Exemplo de AGENTS.md">
+            <div class="window-bar"><span></span><span></span><span></span><strong>AGENTS.md</strong></div>
+            <pre><code><span class="code-comment"># Projeto</span>
+Site estático da palestra.
+
+<span class="code-comment"># Verificação</span>
+npm run check
+npm run scan:gate
+
+<span class="code-comment"># Regras</span>
+- Preserve a ordem dos slides.
+- Não adicione dependência de runtime.
+- Explique termos antes de usá-los.</code></pre>
+          </div>
+        </div>
+        <p class="takeaway reveal">Escreva para reduzir descoberta, não para documentar o óbvio.</p>
+      </section>
+
+      <section class="slide playbook-slide" id="slide-6" data-title="Regras e skills">
+        <div class="slide-number" aria-hidden="true">06</div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">Progressive disclosure</p>
+          <h2>Contexto certo, na hora certa.</h2>
+        </div>
+        <div class="playbook-grid reveal">
+          <article class="playbook-item rules-item">
+            <span class="artifact-tag">REGRA</span>
+            <h3>Scoped rules</h3>
+            <p>Carregam instruções apenas quando o agente toca em arquivos relacionados.</p>
+            <div class="artifact-path">.cursor/rules/slides.mdc</div>
+            <p class="artifact-note">Quando: ao editar HTML, CSS ou JS</p>
+          </article>
+          <article class="playbook-item skill-item">
+            <span class="artifact-tag">SKILL + AGENT</span>
+            <h3>Procedimento e especialista</h3>
+            <p>Empacota uma sequência reutilizável ou delega uma revisão com foco específico.</p>
+            <div class="artifact-path">.agents/skills/rehearse-demo/</div>
+            <p class="artifact-note">Exemplo: talk-reviewer revisa clareza e fatos</p>
+          </article>
+          <article class="playbook-item command-item">
+            <span class="artifact-tag">COMANDO</span>
+            <h3>Atalho intencional</h3>
+            <p>Expõe um workflow que a pessoa decide iniciar explicitamente.</p>
+            <div class="artifact-path">.cursor/commands/rehearse.md</div>
+            <p class="artifact-note">Quando: sob demanda</p>
+          </article>
+        </div>
+        <div class="context-budget reveal">
+          <span>Contexto global</span>
+          <div class="budget-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <strong>Use pouco.</strong>
+          <p>O restante entra por escopo ou por demanda.</p>
+        </div>
+      </section>
+
+      <section class="slide sensors-slide" id="slide-7" data-title="Sensores">
+        <div class="slide-number" aria-hidden="true">07</div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">Feedback determinístico</p>
+          <h2>Se o agente pode rodar, ele pode aprender.</h2>
+        </div>
+        <div class="sensor-console reveal">
+          <div class="console-header">
+            <span>npm run check</span>
+            <span class="live-indicator"><i></i> sinais do projeto</span>
+          </div>
+          <div class="sensor-row">
+            <span class="sensor-icon">T</span><div><strong>Testes</strong><small>o comportamento continua correto?</small></div><b>PASS</b>
+          </div>
+          <div class="sensor-row">
+            <span class="sensor-icon">L</span><div><strong>Linter</strong><small>o código segue padrões seguros?</small></div><b>PASS</b>
+          </div>
+          <div class="sensor-row">
+            <span class="sensor-icon">τ</span><div><strong>Tipos</strong><small>as peças ainda se encaixam?</small></div><b>PASS</b>
+          </div>
+          <div class="sensor-row">
+            <span class="sensor-icon">B</span><div><strong>Build</strong><small>o artefato final ainda nasce?</small></div><b>PASS</b>
+          </div>
+        </div>
+        <div class="sensor-principles reveal">
+          <span><strong>Rápido</strong> para rodar sempre</span>
+          <span><strong>Objetivo</strong> para não negociar fatos</span>
+          <span><strong>Acionável</strong> para indicar a correção</span>
+        </div>
+      </section>
+
+      <section class="slide hooks-slide" id="slide-8" data-title="Hooks">
+        <div class="slide-number" aria-hidden="true">08</div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">A fronteira L3 → L4</p>
+          <h2>Uma regra pede. Um hook impõe.</h2>
+        </div>
+        <div class="rule-vs-hook reveal">
+          <article class="rule-side">
+            <span class="comparison-label">REGRA · probabilística</span>
+            <blockquote>“Nunca execute um comando destrutivo.”</blockquote>
+            <p>O modelo precisa lembrar, interpretar e obedecer.</p>
+            <span class="certainty">provavelmente</span>
+          </article>
+          <article class="hook-side">
+            <span class="comparison-label">GATE HOOK · determinístico</span>
+            <div class="blocked-command">
+              <code>git push --force</code>
+              <strong>BLOCKED</strong>
+            </div>
+            <p>A máquina intercepta a ação antes da execução.</p>
+            <span class="certainty">sempre</span>
+          </article>
+        </div>
+        <div class="hook-types reveal">
+          <span><i>←</i><strong>Gate hook</strong> bloqueia antes</span>
+          <span><strong>Feedback hook</strong> verifica depois<i>→</i></span>
+        </div>
+        <aside class="honesty-note reveal">
+          <span>Por que esta demo é L3?</span>
+          <p>
+            Ela possui sensores e CI, mas não instala hooks de runtime do agente. O próximo nível
+            continua visível e verificável.
+          </p>
+        </aside>
+      </section>
+
+      <section class="slide lab-slide" id="slide-9" data-title="Demo ao vivo">
+        <div class="slide-number" aria-hidden="true">09</div>
+        <div class="section-heading reveal">
+          <p class="eyebrow">Agora, no terminal</p>
+          <h2>Um comando. Evidência em segundos.</h2>
+        </div>
+        <div class="live-demo-grid reveal">
+          <div class="terminal-window">
+            <div class="terminal-top"><span></span><span></span><span></span><strong>harness-score-live-demo</strong></div>
+            <div class="terminal-body">
+              <p><span class="prompt">$</span> npm run scan</p>
+              <div class="terminal-result">
+                <span class="result-badge">L3</span>
+                <div><strong>Sensing</strong><small>repository maturity</small></div>
+              </div>
+              <div class="terminal-bars" aria-label="Resultado esperado da demonstração">
+                <span><label>Context</label><i><b style="--score: 100%"></b></i></span>
+                <span><label>Skills</label><i><b style="--score: 100%"></b></i></span>
+                <span><label>Hooks</label><i><b style="--score: 0%"></b></i></span>
+                <span><label>Sensors</label><i><b style="--score: 100%"></b></i></span>
+                <span><label>CI</label><i><b style="--score: 100%"></b></i></span>
+                <span><label>Hygiene</label><i><b style="--score: 87%"></b></i></span>
+              </div>
+            </div>
+          </div>
+          <ol class="demo-script">
+            <li><span>1</span><div><strong>Escaneie</strong><p>Mostre as seis dimensões e as evidências por arquivo.</p></div></li>
+            <li><span>2</span><div><strong>Abra o AGENTS.md</strong><p>Conecte a pontuação a um artefato legível.</p></div></li>
+            <li><span>3</span><div><strong>Mostre a falha de hooks</strong><p>Explique por que o resultado é L3, não L4.</p></div></li>
+            <li><span>4</span><div><strong>Acione o gate</strong><p><code>npm run scan:gate</code> protege o nível mínimo no CI.</p></div></li>
+          </ol>
+        </div>
+        <button class="copy-command reveal" id="copy-command" type="button" data-command="npm run scan">
+          <span>npm run scan</span><strong>Copiar comando</strong>
+        </button>
+      </section>
+
+      <section class="slide close-slide" id="slide-10" data-title="Fechamento">
+        <div class="slide-number" aria-hidden="true">10</div>
+        <div class="close-copy reveal">
+          <p class="eyebrow">Três ideias para levar</p>
+          <h2>Menos magia.<br />Mais sistema.</h2>
+        </div>
+        <ol class="final-ideas reveal">
+          <li><span>01</span><p>O modelo é só uma parte do desempenho.</p></li>
+          <li><span>02</span><p>Contexto orienta; sensores ensinam; guardrails protegem.</p></li>
+          <li><span>03</span><p>Maturidade é o que o repositório consegue provar.</p></li>
+        </ol>
+        <div class="closing-action reveal">
+          <p>Comece pelo arquivo de maior retorno.</p>
+          <code>AGENTS.md</code>
+          <a href="https://github.com/paladini/harness-score" target="_blank" rel="noreferrer">
+            Explorar o Harness Score <span>↗</span>
+          </a>
+        </div>
+        <footer class="slide-footer">
+          <span>Open source · MIT</span>
+          <span>paladini/harness-score-live-demo</span>
+        </footer>
+      </section>
+    </main>
+
+    <dialog class="overview" id="overview-dialog">
+      <div class="overview-header">
+        <div><p class="eyebrow">Visão geral</p><h2>A palestra em 11 quadros</h2></div>
+        <button class="close-overview" type="button" aria-label="Fechar visão geral">×</button>
+      </div>
+      <ol id="overview-list"></ol>
+      <p class="overview-tip"><kbd>Esc</kbd> fecha · clique em um quadro para navegar</p>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Comando copiado.</div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
