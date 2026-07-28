@@ -9,7 +9,7 @@ concept tangible with committed artifacts.
 
 ## Live presentation
 
-Open the [GitHub Pages presentation](https://paladini.github.io/harness-score-live-demo/).
+Open the [GitHub Pages presentation](https://paladini.io/harness-score-live-demo/).
 
 Use Arrow keys, Page Up/Page Down, Space, Home, and End to navigate. The overview button exposes all
 eleven slides.
