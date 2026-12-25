@@ -17,7 +17,7 @@ jobs:
       - run: npm ci
       - name: pack harness-score main
         run: |
-          cd _hs && npm ci && npm run build && cd packages/cli && npm pack --silent && echo "HS_TGZ=$PWD/$(ls *.tgz)" >> "$GITHUB_ENV"
+          cd _hs && npm ci && npm run build && cd packages/cli && npm pack --silent && mv *.tgz "$RUNNER_TEMP/hs.tgz" && cd "$GITHUB_WORKSPACE" && rm -rf _hs && echo "HS_TGZ=$RUNNER_TEMP/hs.tgz" >> "$GITHUB_ENV"
       - id: hs
         uses: paladini/harness-score@main
         with:
@@ -34,7 +34,7 @@ jobs:
         with: { repository: paladini/harness-score, path: _hs, persist-credentials: false }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: cd _hs && npm ci && npm run build && cd packages/cli && npm pack --silent && echo "HS_TGZ=$PWD/$(ls *.tgz)" >> "$GITHUB_ENV"
+      - run: cd _hs && npm ci && npm run build && cd packages/cli && npm pack --silent && mv *.tgz "$RUNNER_TEMP/hs.tgz" && cd "$GITHUB_WORKSPACE" && rm -rf _hs && echo "HS_TGZ=$RUNNER_TEMP/hs.tgz" >> "$GITHUB_ENV"
       - id: hs
         uses: paladini/harness-score@main
         with:
