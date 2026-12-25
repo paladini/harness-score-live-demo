@@ -1,0 +1,44 @@
+name: e2e-action-verify
+on:
+  push:
+    branches: [claude/project-thread-jim72d]
+permissions:
+  contents: read
+jobs:
+  verify-clean-checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: paladini/harness-score, path: _hs, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - name: pack harness-score main
+        run: |
+          cd _hs && npm ci && npm run build && cd packages/cli && npm pack --silent && echo "HS_TGZ=$PWD/$(ls *.tgz)" >> "$GITHUB_ENV"
+      - id: hs
+        uses: paladini/harness-score@main
+        with:
+          version: file:${{ env.HS_TGZ }}
+          verify: 'true'
+          verify-strict: 'true'
+          min-level: '0'
+      - run: echo "level=${{ steps.hs.outputs.level }} verify-errors='${{ steps.hs.outputs.verify-errors }}'"
+  verify-default-checkout-skips:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: paladini/harness-score, path: _hs, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: cd _hs && npm ci && npm run build && cd packages/cli && npm pack --silent && echo "HS_TGZ=$PWD/$(ls *.tgz)" >> "$GITHUB_ENV"
+      - id: hs
+        uses: paladini/harness-score@main
+        with:
+          version: file:${{ env.HS_TGZ }}
+          verify: 'true'
+          min-level: '0'
+      - run: echo "verify-errors='${{ steps.hs.outputs.verify-errors }}'"
