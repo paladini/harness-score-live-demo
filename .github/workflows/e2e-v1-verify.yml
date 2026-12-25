@@ -1,0 +1,21 @@
+name: e2e-v1-verify
+on:
+  push:
+    branches: [claude/project-thread-5bwqkm]
+permissions:
+  contents: read
+jobs:
+  v1-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: hs
+        uses: paladini/harness-score@v1
+        with:
+          verify: 'true'
+          min-level: '0'
+      - run: |
+          echo "level=${{ steps.hs.outputs.level }} verify-errors='${{ steps.hs.outputs.verify-errors }}'"
+          npx --yes harness-score --version
+          if [ -n "$(git status --porcelain)" ]; then git status --porcelain; echo "workspace dirtied"; exit 1; fi
